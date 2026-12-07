@@ -272,6 +272,25 @@ h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); margin: 0; }
 }
 .foot a { color: var(--green-dark); }
 
+.topic-main { padding: 1.4rem 0 2.4rem; }
+.topic-main h1 { margin-top: 0.2rem; }
+.diagram {
+  margin: 1rem 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 0.6rem 0.6rem 0.4rem;
+  box-shadow: var(--shadow);
+}
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram figcaption { color: var(--muted); font-size: 0.92rem; margin: 0.35rem 0.4rem 0.4rem; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; }
+.numtable { width: 100%; border-collapse: collapse; background: white; min-width: 640px; }
+.numtable th, .numtable td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 0.55rem 0.7rem; }
+.numtable th { background: #e7f5f0; color: var(--green-dark); font-weight: 600; }
+.topic-main ol.flow-list { margin-top: 0.4rem; }
+.summary-link { font-weight: 600; }
+
 @media (max-width: 900px) {
   .flow, .stage, .estimate-layout, .grid, .fields, .result { grid-template-columns: 1fr; }
   #road, .viewport { height: auto; min-height: 360px; }
