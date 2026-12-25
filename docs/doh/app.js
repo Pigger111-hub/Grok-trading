@@ -1,10 +1,29 @@
 import { layers, standards, payItems, researchedOn } from "./content.js";
+import { briefs } from "./briefs.js";
 import { mountRoad } from "./scene.js";
 
 const baht = new Intl.NumberFormat("th-TH", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
+
+const layerBrief = {
+  wearing: "m408",
+  binder: "m408",
+  tack: "m403",
+  prime: "m402",
+  base: "base201",
+  subbase: "sub205",
+  selected: "sel208",
+  subgrade: "emb102",
+  shoulder: "sh207",
+  slope: "crossfall",
+  ditch: "roadcost",
+  crossfall: "crossfall",
+  slab: "m309",
+  cushion: "cush212",
+  joint: "m309",
+};
 
 const layerOrder = [
   "wearing",
@@ -86,6 +105,11 @@ function showLayer(id) {
     }
     <h4>แหล่ง</h4>
     ${sourceList(layer.sources)}
+    ${
+      layerBrief[id]
+        ? `<p><a class="summary-link" href="topic.html?id=${layerBrief[id]}">อ่านสรุปเอกสารของชั้นนี้</a></p>`
+        : ""
+    }
   `;
 }
 
@@ -127,6 +151,7 @@ function renderStandards() {
             ? `<p><button type="button" class="texty" data-jump="${item.layer}">ดูชั้นนี้ในโมเดล</button></p>`
             : ""
         }
+        <p><a class="summary-link" href="topic.html?id=${encodeURIComponent(item.id === "costdoc" ? "roadcost" : item.id)}">อ่านสรุปในหน้านี้</a></p>
         ${sourceList(item.sources)}
       </article>`
     )
@@ -304,9 +329,27 @@ try {
   };
 }
 
+function renderSummaryIndex() {
+  const mount = document.querySelector("#summary-index");
+  const count = document.querySelector("#sum-count");
+  if (!mount) return;
+  if (count) count.textContent = `${briefs.length} เรื่อง`;
+  mount.innerHTML = briefs
+    .map(
+      (item) => `
+      <article class="info-card">
+        <p class="eyebrow">${escapeHtml(item.group)} · ${escapeHtml(item.code)}${item.status === "unread" ? " · เปิดไฟล์ไม่ได้" : ""}</p>
+        <h3><a href="topic.html?id=${encodeURIComponent(item.id)}">${escapeHtml(item.title)}</a></h3>
+        <p>${escapeHtml(item.lead)}</p>
+      </article>`
+    )
+    .join("");
+}
+
 renderButtons();
 showLayer(mode === "flex" ? "wearing" : "slab");
 renderStandards();
+renderSummaryIndex();
 renderGlossary();
 bindChrome();
 bindCalculator();
